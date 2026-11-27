@@ -1,0 +1,64 @@
+Operating Systems-x Assignment 2
+Student: Mohy Ayman Moustafa
+ID: 24100633
+
+Exercise 1: fork() (process_creation.c) 
+The program calls fork(), which creates a new process (the child) as a copy
+of the current one (the parent). Both continue running after the fork() line.
+fork() returns 0 in the child, the child's PID in the parent, and -1 if it
+fails. The if/else checks this value, so the child prints "this is the child
+process" and the parent prints "this is the parent process", each with its
+own PID from getpid(). The order of the two lines can change between runs
+because the scheduler decides which process prints first.
+
+Exercises 2-4: background processes and signals 
+- sleep 300 &  : runs sleep in the background so the terminal stays free.
+- jobs         : lists the background jobs of the current shell.
+- ps aux | grep sleep : finds the sleep process and shows its PID.
+- kill PID     : sends SIGTERM and stops the process. After it, ps shows only
+                 the grep line, so sleep is gone.
+- kill -STOP PID : pauses the process. Its state in ps became T (stopped).
+- kill -CONT PID : resumes it. The state went back to S (sleeping).
+
+Exercise 5: Linker (file1.c and file2.c) 
+file1.c defines hello() and file2.c only declares it and calls it from main().
+gcc file1.c file2.c -o output_program compiles both files and the linker joins
+them, so the program printed "Hello from file1!". When I changed the message in
+file1.c and recompiled, the output changed to "Hello from file1, modified!"
+even though file2.c was not touched. When I compiled only file2.c, I got
+"undefined reference to 'hello'" because the linker could not find the
+definition of hello().
+
+Exercise 6: Loader (simple_program.c) 
+ldd simple_program showed these shared libraries:
+- linux-vdso.so.1 : a small library the kernel maps into every process to
+  speed up some system calls.
+- libc.so.6 (/usr/lib/x86_64-linux-gnu/libc.so.6) : the C standard library,
+  which provides printf().
+- /lib64/ld-linux-x86-64.so.2 : the dynamic loader, which loads the libraries
+  and prepares the program to run.
+
+Job of the Linker 
+The linker takes the object files (.o) that the compiler produces and combines
+them with the needed libraries into one executable file. It resolves symbols,
+meaning it connects each function call (like hello() in file2.c) to the place
+where the function is defined (file1.c), and it assigns the final addresses.
+If a definition is missing, it gives an "undefined reference" error.
+
+Job of the Loader 
+The loader is the part of the operating system that runs when we execute a
+program. It reads the executable from the disk and copies it into memory, loads
+the shared libraries it needs (like libc), fixes the addresses, sets up the
+stack, and then starts the program at its entry point so main() runs.
+
+Makefile 
+make reads the Makefile and runs its rules. Targets: process_creation,
+output_program and simple_program compile each example (output_program links
+file1.c and file2.c); "make" or "make all" builds all of them, "make run" runs
+every program and ldd, and "make clean" deletes the compiled files.
+
+Problems I faced 
+- apt install gcc failed because one mirror was unreachable; apt update and
+  --fix-missing solved it.
+- A missing ")" before ";" in printf caused a compile error.
+- A space in "./ simple_program" made the Makefile fail with "Permission denied".
