@@ -20,7 +20,7 @@ sudo apt install gcc make
 
 ## Usage
 ```sh
-git clone https://github.com/YOUR_USERNAME/OS-Assignment-2.git
+git clone https://github.com/mohy96/OS-Assignment2.git
 cd OS-Assignment-2
 make          # compile all programs
 make run      # run all programs and ldd
@@ -31,4 +31,4 @@ make clean    # delete the compiled files
 Distributed under the MIT License. See `LICENSE`.
 
 ## Author
-mohy96
+Mohy Ayman
