@@ -1,7 +1,5 @@
 # OS Assignment 2: Basic Forks and C Style Development
 
-Operating Systems, Alamein International University.
-
 ## Description
 Small C programs from Lab 5 that show how `fork()` creates processes, what the
 linker does, and what the loader does. The explanations are in `answers.txt`.
@@ -33,4 +31,4 @@ make clean    # delete the compiled files
 Distributed under the MIT License. See `LICENSE`.
 
 ## Author
-Mohy Ayman Moustafa
+mohy96
