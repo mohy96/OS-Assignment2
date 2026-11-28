@@ -1,7 +1,5 @@
 # OS Assignment 2: Basic Forks and C Style Development
 
-Operating Systems, Alamein International University.
-
 ## Description
 Small C programs from Lab 5 that show how `fork()` creates processes, what the
 linker does, and what the loader does. The explanations are in `answers.txt`.
@@ -22,7 +20,7 @@ sudo apt install gcc make
 
 ## Usage
 ```sh
-git clone https://github.com/YOUR_USERNAME/OS-Assignment-2.git
+git clone https://github.com/mohy96/OS-Assignment2.git
 cd OS-Assignment-2
 make          # compile all programs
 make run      # run all programs and ldd
@@ -33,4 +31,4 @@ make clean    # delete the compiled files
 Distributed under the MIT License. See `LICENSE`.
 
 ## Author
-Mohy Ayman Moustafa
+Mohy Ayman
